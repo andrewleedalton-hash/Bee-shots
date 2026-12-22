@@ -44,3 +44,29 @@ input,textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px
 #sheet .box{background:var(--bg);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));position:relative}
 #sheet .x{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--ink);font-size:1.6rem;cursor:pointer}
 .prev{width:100%;max-height:50vh;object-fit:contain;border-radius:10px;margin:8px 0;background:#000}.qr{display:block;width:230px;max-width:70%;margin:12px auto;border-radius:8px;background:#fff}
+
+/* ---- v2 additions ---- */
+#gate{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:24px;max-width:480px;margin:auto}
+#gate[hidden],#app[hidden]{display:none}
+.glogo{height:90px;background:#fff;border-radius:14px;padding:6px 12px}#gate h1{margin:0;font-size:1.9rem}#gate h1 span{color:var(--honey)}
+.btn.big{padding:14px 30px;font-size:1.05rem;width:100%}.small{font-size:.78rem}
+body:has(#gate:not([hidden])){padding-bottom:0}
+.top #back{margin-right:8px;font-size:1.1rem}.top{gap:6px}.top img{margin-right:auto}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px;flex:0 0 auto}.seg button{border:0;background:none;color:var(--ink);padding:7px 16px;border-radius:99px;cursor:pointer;font:inherit;font-size:.88rem}.seg button.on{background:var(--honey);color:#1b1a17;font-weight:700}
+.av{background-size:cover;background-position:center}
+.tile .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.2rem;color:#fff;text-shadow:0 2px 8px #000;pointer-events:none}
+.tile .ph{aspect-ratio:1;background:#333}
+.pimg{width:100%;border-radius:10px;margin-top:8px;display:block}
+.pbtn{background:none;border:0;color:var(--ink);cursor:pointer;font:inherit;padding:8px 0 0;font-weight:600}
+.cm{display:flex;gap:8px;margin:10px 0}.cm>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px;flex:1}.cm small{color:var(--mute)}.cm p{margin:2px 0 0;white-space:pre-wrap}
+#chat{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column}#chat.open{display:flex}
+.chtop{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;border-bottom:1px solid var(--line);background:var(--card)}.chtop .sx{background:var(--line);color:var(--ink)}
+.msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
+.bub{max-width:78%;padding:8px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);white-space:pre-wrap;word-break:break-word}.bub.me{align-self:flex-end;background:var(--honey);color:#1b1a17;border-color:var(--honey)}.bub small{display:block;font-size:.65rem;opacity:.6;text-align:right}
+.chin{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}.chin input{margin:0}.chin .btn{flex:0 0 auto}
+.conv{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px;color:var(--ink);font:inherit;cursor:pointer}.conv .av{width:46px;height:46px;flex:0 0 auto}.conv div{flex:1;min-width:0}.conv p{margin:0;color:var(--mute);font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.conv small{color:var(--mute)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}.stat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.stat b{font-size:1.6rem;display:block}.stat span{color:var(--mute);font-size:.8rem}
+.chart{display:flex;align-items:flex-end;gap:6px;height:110px;margin:8px 0 2px}.chart div{flex:1;background:var(--honey);border-radius:6px 6px 0 0;position:relative;min-height:3px}.chart div span{position:absolute;top:-16px;left:0;right:0;text-align:center;font-size:.7rem}
+.clab{display:flex;gap:6px;font-size:.68rem;color:var(--mute)}.clab span{flex:1;text-align:center}
+.me-av{display:flex;align-items:center;gap:14px}.me-av .av{width:84px;height:84px;font-size:2rem;cursor:pointer}
+.unrow{display:flex;align-items:center;gap:6px;margin-top:10px}.unrow b{font-size:1.1rem}.unrow input{margin:0}
