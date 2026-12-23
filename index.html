@@ -15,7 +15,8 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="gate">
+<div id="splash"><img src="logo.png" alt="Bee Shots"><p class="mute" id="spmsg">Loading…</p><button class="pill" id="sprety" hidden>Try again</button></div>
+<div id="gate" hidden>
   <img src="logo.png" alt="Bee Shots" class="glogo">
   <h1>Welcome to <span>Bee Shots</span></h1>
   <p class="mute">I unveil beauty through the lens.<br>Create your free account to enter the app.</p>
@@ -36,42 +37,49 @@
   <div id="composer" class="panel" hidden><b>Post an update (owner)</b>
     <textarea id="utext" rows="3" maxlength="1500" placeholder="Share news, offers, new work…"></textarea>
     <div class="row"><input type="file" id="uimg" accept="image/*"><button class="btn" id="upost">Post update</button></div></div>
-  <div class="row"><div class="seg"><button data-f="updates" class="on">Updates</button><button data-f="community">Community</button></div><button class="btn sm" id="newpost">＋ New post</button></div>
-  <small class="mute" id="quotaTxt"></small><input type="file" id="pf" accept="image/*" hidden>
-  <div id="feed"></div><div id="more" class="row" hidden><button class="pill" id="moreb">Load more</button></div>
-  <div class="panel"><b>Contact</b><p class="mute">📞 <a href="tel:+256742779983">+256 742 779 983</a> · <a href="tel:+256746498208">+256 746 498 208</a><br>💬 <a href="https://wa.me/256742779983">WhatsApp</a><br>✉️ <a href="mailto:andrewleedalton@gmail.com">andrewleedalton@gmail.com</a></p></div>
-</section>
-
-<section class="tab" id="t-work" hidden>
-  <h2>Our work</h2>
-  <div id="wadm" class="row" hidden><button class="pill" id="addcat">＋ Category</button><button class="btn sm" id="addmedia">⬆ Upload</button><button class="pill" id="delcat" hidden>🗑 Delete category</button></div>
-  <div class="filters" id="flt"></div><div class="grid" id="grid"></div>
-  <h2>Client reviews</h2>
+  <div class="row"><div class="seg"><button data-f="updates" class="on">Updates</button><button data-f="community">Community</button><button data-f="reviews">Reviews</button></div><button class="btn sm" id="newpost">＋ New post</button></div>
+  <small class="mute" id="quotaTxt"></small><input type="file" id="pf" accept="image/*,video/*" hidden>
+  <div id="revbox" hidden>  <h3>Client reviews</h3>
   <div class="panel" id="rform">
     <div class="row"><select id="rabout"></select><span id="rst"></span></div>
     <textarea id="rtext" rows="3" maxlength="600" placeholder="Your remarks about our work…"></textarea>
     <div class="row"><button class="btn" id="rbtn">Post review</button><span class="mute" id="rnote"></span></div>
   </div>
   <div id="rlist"></div>
+</div>
+  <div id="feed"></div><div id="more" class="row" hidden><button class="pill" id="moreb">Load more</button></div>
+  <div class="panel"><b>Contact</b><p class="mute">📞 <a href="tel:+256742779983">+256 742 779 983</a> · <a href="tel:+256746498208">+256 746 498 208</a><br>💬 <a href="https://wa.me/256742779983">WhatsApp</a><br>✉️ <a href="mailto:andrewleedalton@gmail.com">andrewleedalton@gmail.com</a></p></div>
+</section>
+
+<section class="tab" id="t-work" hidden>
+  <h2>Our work</h2><p class="mute small" id="wnote">Our latest shoots. Tap any photo or video to view it.</p>
+  <div id="wadm" class="row" hidden><button class="pill" id="addcat">＋ Category</button><button class="btn sm" id="addmedia">⬆ Upload</button><button class="pill" id="feecat" hidden>💰 Set fee</button><button class="pill" id="delcat" hidden>🗑 Delete category</button></div>
+  <div class="filters" id="flt"></div><div class="grid" id="grid"></div>
 </section>
 
 <section class="tab" id="t-buzz" hidden>
-  <h2>Buzzing 🐝</h2><p class="mute">Chat with friends and family. Find them by username.</p>
-  <div class="row"><input id="bq" placeholder="Username, e.g. BeeAndrew482" autocapitalize="off"><button class="btn" id="bgo">Find</button></div>
-  <div id="bres"></div><h3>Your buzzes</h3><div id="convs"></div>
+  <h2>Buzzing 🐝</h2><p class="mute">Send a swarm to connect. When they accept, you can chat.</p>
+  <h3 id="reqh" hidden>Swarm requests</h3><div id="reqs"></div>
+  <h3>Your buzz friends</h3><div id="friends"></div>
+  <h3>People on Bee Shots</h3><div class="row"><input id="bq" placeholder="Search a username" autocapitalize="off"><button class="btn" id="bgo">Search</button></div><div id="people"></div>
 </section>
 
 <section class="tab" id="t-book" hidden>
-  <h2>Book a shoot</h2><p class="mute">Book here and get a QR code you can download as a PDF.</p>
+  <h2>Book a shoot</h2><p class="mute">Choose your services, pay the booking fee, upload your payment screenshot and download your QR receipt. The owner approves your booking and emails you.</p>
   <div class="panel" id="bform">
-    <label>Service<select id="bservice"></select></label>
+    <b>1. Choose services</b><div id="bsvc"></div><div class="row"><b>Total booking fee</b><b id="btotal">UGX 0</b></div>
+    <b>2. Details</b>
     <div class="row"><label>Date<input type="date" id="bdate"></label><label>Time<input type="time" id="btime"></label></div>
     <label>Phone / WhatsApp<input id="bphone" type="tel" placeholder="+256…" maxlength="20"></label>
     <label>Notes<textarea id="bnotes" rows="2" maxlength="300" placeholder="Venue, number of people, ideas…"></textarea></label>
-    <button class="btn" id="bbtn">Book now</button>
+    <b>3. Pay the booking fee</b>
+    <p class="mute">Send <b id="bpay">UGX 0</b> by Mobile Money to <b>+256 742 779 983</b>, then upload a screenshot of the payment.</p>
+    <input type="file" id="bproof" accept="image/*"><img id="bprev" class="prev" hidden alt="">
+    <button class="btn" id="bbtn">Submit booking</button>
   </div>
   <h3>My bookings</h3><div id="mine"></div>
-  <div id="adm" hidden><h3>All bookings (owner)</h3>
+  <div id="adm" hidden><h3>Booking fees (owner)</h3><div class="panel" id="fees"></div>
+    <h3>All bookings (owner)</h3>
     <div class="row"><input id="chk" placeholder="Type a booking code to check in"><button class="btn" id="chkb">Find</button></div>
     <div id="chkr"></div><div id="all"></div></div>
 </section>
