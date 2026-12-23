@@ -1,0 +1,169 @@
+name: Build Android app
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build-apk.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;34.0.0'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Create the Android project
+        run: |
+          set -e
+          mkdir -p twa/app/src/main/res/values twa/app/src/main/res/xml
+          cd twa
+          echo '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' | base64 -d > beeshots.p12
+
+          cat > settings.gradle <<'EOF'
+          pluginManagement {
+            repositories { google(); mavenCentral(); gradlePluginPortal() }
+          }
+          dependencyResolutionManagement {
+            repositories { google(); mavenCentral() }
+          }
+          rootProject.name = 'BeeShots'
+          include ':app'
+          EOF
+
+          cat > build.gradle <<'EOF'
+          plugins { id 'com.android.application' version '8.7.3' apply false }
+          EOF
+
+          cat > gradle.properties <<'EOF'
+          android.useAndroidX=true
+          org.gradle.jvmargs=-Xmx2g
+          EOF
+
+          cat > app/build.gradle <<'EOF'
+          plugins { id 'com.android.application' }
+          android {
+            namespace 'com.beeshots.app'
+            compileSdk 35
+            defaultConfig {
+              applicationId 'com.beeshots.app'
+              minSdk 21
+              targetSdk 35
+              versionCode (project.findProperty('verCode') ?: '1').toString().toInteger()
+              versionName '1.0.' + (project.findProperty('verCode') ?: '1')
+            }
+            signingConfigs {
+              release {
+                storeFile file('../beeshots.p12')
+                storeType 'pkcs12'
+                storePassword 'beeshots-apk'
+                keyAlias 'beeshots'
+                keyPassword 'beeshots-apk'
+              }
+            }
+            buildTypes {
+              release {
+                signingConfig signingConfigs.release
+                minifyEnabled false
+              }
+            }
+            compileOptions {
+              sourceCompatibility JavaVersion.VERSION_17
+              targetCompatibility JavaVersion.VERSION_17
+            }
+          }
+          dependencies {
+            implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+          }
+          EOF
+
+          cat > app/src/main/AndroidManifest.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.INTERNET" />
+            <application
+              android:label="@string/app_name"
+              android:icon="@mipmap/ic_launcher"
+              android:allowBackup="true"
+              android:supportsRtl="true"
+              android:theme="@style/Theme.BeeShots">
+              <meta-data android:name="asset_statements" android:resource="@string/assetStatements" />
+              <activity
+                android:name="com.google.androidbrowserhelper.trusted.LauncherActivity"
+                android:exported="true"
+                android:label="@string/app_name">
+                <meta-data android:name="android.support.customtabs.trusted.DEFAULT_URL" android:value="https://andrewleedalton-hash.github.io/Bee-shots/" />
+                <meta-data android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR" android:resource="@color/colorPrimary" />
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN" />
+                  <category android:name="android.intent.category.LAUNCHER" />
+                </intent-filter>
+                <intent-filter android:autoVerify="true">
+                  <action android:name="android.intent.action.VIEW" />
+                  <category android:name="android.intent.category.DEFAULT" />
+                  <category android:name="android.intent.category.BROWSABLE" />
+                  <data android:scheme="https" android:host="andrewleedalton-hash.github.io" android:pathPrefix="/Bee-shots" />
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          EOF
+
+          cat > app/src/main/res/values/strings.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+            <string name="app_name">Bee Shots</string>
+            <string name="assetStatements">[{ \"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": { \"namespace\": \"android_app\", \"package_name\": \"com.beeshots.app\", \"sha256_cert_fingerprints\": [\"9E:5B:F1:F8:72:21:71:C9:0D:AC:D9:CD:E6:7D:77:DC:AC:42:C8:8F:34:03:7B:F0:AE:3E:0F:B2:8C:1E:7F:5F\"] } }]</string>
+          </resources>
+          EOF
+
+          cat > app/src/main/res/values/colors.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+            <color name="colorPrimary">#FFC933</color>
+          </resources>
+          EOF
+
+          cat > app/src/main/res/values/styles.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+            <style name="Theme.BeeShots" parent="android:Theme.Material.Light.NoActionBar" />
+          </resources>
+          EOF
+
+          cd ..
+          for d in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
+            set -- $d
+            mkdir -p twa/app/src/main/res/mipmap-$1
+            convert icon-512.png -resize $2x$2 twa/app/src/main/res/mipmap-$1/ic_launcher.png
+          done
+
+      - name: Build the app
+        working-directory: twa
+        run: gradle assembleRelease --no-daemon -PverCode=${{ github.run_number }}
+
+      - name: Publish the download
+        run: cp twa/app/build/outputs/apk/release/app-release.apk BeeShots.apk
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-${{ github.run_number }}
+          name: Bee Shots Android app (build ${{ github.run_number }})
+          body: Download BeeShots.apk and install it on your Android phone.
+          files: BeeShots.apk
+          make_latest: true
