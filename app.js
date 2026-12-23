@@ -527,7 +527,7 @@ if(!ok){show('splash',false);show('gate',true);$('#gnote').hidden=false;$('#gnot
 else{
   try{
     const [A,Au,F,S]=await Promise.all([import(G_URL+'firebase-app.js'),import(G_URL+'firebase-auth.js'),import(G_URL+'firebase-firestore.js'),import(G_URL+'firebase-storage.js').catch(()=>({}))]);
-    fb={...Au,...F,...S};const app=A.initializeApp(FIREBASE);auth=Au.getAuth(app);db=F.getFirestore(app);storage=S.getStorage?S.getStorage(app):null;
+    fb={...Au,...F,...S};const app=A.initializeApp(FIREBASE);auth=Au.getAuth(app);db=F.initializeFirestore?F.initializeFirestore(app,{experimentalAutoDetectLongPolling:true}):F.getFirestore(app);storage=S.getStorage?S.getStorage(app):null;
     try{await Au.setPersistence(auth,Au.browserLocalPersistence)}catch{}
     Au.getRedirectResult(auth).catch(()=>{});
     fb.onAuthStateChanged(auth,async u=>{
@@ -535,9 +535,10 @@ else{
       user=u;me=null;admin=false;stories=[];mine=[];allB=[];chats=[];swarms=[];blocks=[];posts=[];updates=[];reviews=[];media=[];cats=[];people=[];
       if(!u){show('splash',false);show('app',false);show('gate',true);return}
       admin=!!u.emailVerified&&ADMINS.map(x=>x.toLowerCase()).includes((u.email||'').toLowerCase());
+      let perr='';
       try{me=await ensureProfile(u);localStorage.setItem('bee_me_'+u.uid,JSON.stringify(me))}
-      catch(e){const c=localStorage.getItem('bee_me_'+u.uid);if(c){try{me=JSON.parse(c)}catch{}}}
-      if(!me){show('gate',false);show('app',false);show('splash',true);splashMsg('Could not connect. You are still signed in. Check your internet and try again.',true);return}
+      catch(e){perr=(e&&(e.code||e.message))||String(e);const c=localStorage.getItem('bee_me_'+u.uid);if(c){try{me=JSON.parse(c)}catch{}}}
+      if(!me){show('gate',false);show('app',false);show('splash',true);splashMsg('Could not load your profile ('+perr+'). You are still signed in. Tap Try again.',true);return}
       P.set(u.uid,{...me});askStorage();
       show('splash',false);show('gate',false);show('app',true);$('#hi').textContent='Hi '+me.username+' 👋';
       $('#composer').hidden=!admin;$('#adm').hidden=!admin;$('#wadm').hidden=!admin;
